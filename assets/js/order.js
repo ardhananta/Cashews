@@ -8,41 +8,11 @@ const WA_NUMBER = '628xxxxxxxxxx'; // Ganti dengan nomor WhatsApp admin
 
 // ===== DATA LAYANAN =====
 const services = [
-    {
-        id: 1,
-        name: 'Fast Clean',
-        price: 25000,
-        duration: '1 hari',
-        icon: 'fa-broom'
-    },
-    {
-        id: 2,
-        name: 'Deep Clean',
-        price: 40000,
-        duration: '2-3 hari',
-        icon: 'fa-droplet'
-    },
-    {
-        id: 3,
-        name: 'Unyellowing',
-        price: 60000,
-        duration: '3-5 hari',
-        icon: 'fa-sun'
-    },
-    {
-        id: 4,
-        name: 'Repaint',
-        price: 100000,
-        duration: '5-7 hari',
-        icon: 'fa-paintbrush'
-    },
-    {
-        id: 5,
-        name: 'Repair / Reglue',
-        price: 50000,
-        duration: '3-5 hari',
-        icon: 'fa-wrench'
-    }
+    { id: 1, name: 'Fast Clean', price: 25000, duration: '1 hari' },
+    { id: 2, name: 'Deep Clean', price: 40000, duration: '2-3 hari' },
+    { id: 3, name: 'Unyellowing', price: 60000, duration: '3-5 hari' },
+    { id: 4, name: 'Repaint', price: 100000, duration: '5-7 hari' },
+    { id: 5, name: 'Repair / Reglue', price: 50000, duration: '3-5 hari' }
 ];
 
 // ===== STATE =====
@@ -66,13 +36,12 @@ function addToCart(serviceId) {
     }
 
     renderCart();
-    showNotification(`${service.name} ditambahkan ke keranjang!`);
+    showNotification(`${service.name} ditambahkan ke keranjang`);
 
-    // Animate the add button
     const card = document.querySelector(`.service-order-card[data-id="${serviceId}"]`);
     if (card) {
         card.classList.add('added');
-        setTimeout(() => card.classList.remove('added'), 500);
+        setTimeout(() => card.classList.remove('added'), 450);
     }
 }
 
@@ -109,8 +78,21 @@ function renderCart() {
     const cartCount = document.getElementById('cartCount');
     const cartTotal = document.getElementById('cartTotal');
 
+    const mobileBar = document.getElementById('mobileCartBar');
+    const mobileCount = document.getElementById('mobileCartCount');
+    const mobileTotal = document.getElementById('mobileCartTotal');
+
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalAmount = calculateTotal();
+
     cartCount.textContent = totalItems;
+
+    if (mobileBar) {
+        mobileCount.textContent = `${totalItems} pasang dipilih`;
+        mobileTotal.textContent = formatRupiah(totalAmount);
+        mobileBar.classList.toggle('visible', totalItems > 0);
+        document.body.classList.toggle('has-mobile-bar', totalItems > 0);
+    }
 
     if (cart.length === 0) {
         cartEmpty.style.display = 'flex';
@@ -120,7 +102,7 @@ function renderCart() {
     }
 
     cartEmpty.style.display = 'none';
-    cartFooter.style.display = 'flex';
+    cartFooter.style.display = 'block';
 
     cartItems.innerHTML = cart.map(item => `
         <div class="cart-item">
@@ -146,7 +128,7 @@ function renderCart() {
         </div>
     `).join('');
 
-    cartTotal.textContent = formatRupiah(calculateTotal());
+    cartTotal.textContent = formatRupiah(totalAmount);
 }
 
 // ===== VALIDATE FORM =====
@@ -184,25 +166,22 @@ function generateMessage() {
     const notes = document.getElementById('custNotes').value.trim();
 
     let message = `Halo Admin Cashoes, saya ingin order cuci sepatu.\n\n`;
-    message += `*Data Pelanggan:*\n`;
     message += `Nama: ${name}\n`;
     message += `No HP: ${phone}\n`;
     message += `Alamat: ${address}\n`;
     message += `Metode: ${method}\n\n`;
-    message += `*Pesanan:*\n`;
+    message += `Pesanan:\n`;
 
     cart.forEach((item, index) => {
         const subtotal = formatRupiah(item.price * item.qty);
         message += `${index + 1}. ${item.name} x${item.qty} = ${subtotal}\n`;
     });
 
-    message += `\n*Total: ${formatRupiah(calculateTotal())}*`;
+    message += `\nTotal: ${formatRupiah(calculateTotal())}`;
 
     if (notes) {
-        message += `\n\nCatatan: ${notes}`;
+        message += `\nCatatan: ${notes}`;
     }
-
-    message += `\n\nTerima kasih! 🙏`;
 
     return message;
 }
@@ -214,7 +193,6 @@ function sendToWhatsApp() {
     if (errors.length > 0) {
         showNotification(errors[0], 'error');
 
-        // Highlight empty required fields
         ['custName', 'custPhone', 'custAddress'].forEach(id => {
             const el = document.getElementById(id);
             if (!el.value.trim()) {
@@ -229,12 +207,11 @@ function sendToWhatsApp() {
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
 
-    showNotification('Pesanan dikirim ke WhatsApp! Silakan kirim pesan.', 'success');
+    showNotification('Membuka WhatsApp untuk mengirim pesanan.', 'success');
 }
 
 // ===== NOTIFICATION =====
 function showNotification(message, type = 'success') {
-    // Remove existing notification
     const existing = document.querySelector('.toast-notification');
     if (existing) existing.remove();
 
@@ -247,16 +224,14 @@ function showNotification(message, type = 'success') {
 
     document.body.appendChild(toast);
 
-    // Trigger animation
     requestAnimationFrame(() => {
         toast.classList.add('show');
     });
 
-    // Auto remove
     setTimeout(() => {
         toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
+        setTimeout(() => toast.remove(), 250);
+    }, 2800);
 }
 
 // ===== INIT =====

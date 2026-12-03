@@ -5,7 +5,6 @@
 
 session_start();
 
-// Jika sudah login, langsung ke homepage
 if (isset($_SESSION['user'])) {
     header('Location: index.php');
     exit;
@@ -13,7 +12,6 @@ if (isset($_SESSION['user'])) {
 
 $error = '';
 
-// Proses form login
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -21,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($username === '' || $password === '') {
         $error = 'Username dan password harus diisi.';
     } else {
-        // Load data user
         require_once __DIR__ . '/data/users.php';
 
         $found = false;
@@ -29,7 +26,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user['username'] === $username) {
                 $found = true;
                 if (password_verify($password, $user['password'])) {
-                    // Login berhasil
                     session_regenerate_id(true);
                     $_SESSION['user'] = $user['username'];
                     $_SESSION['name'] = $user['name'];
@@ -53,23 +49,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Cashoes</title>
+    <title>Masuk - Cashoes</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="login-page">
 
-    <div class="login-container">
+    <div class="login-wrapper">
+        <div class="login-visual">
+            <img src="assets/img/jordan-style.jpg" alt="Sepatu bersih terawat Cashoes">
+            <div class="login-visual-caption">
+                <strong>Perawatan Sepatu Profesional</strong>
+                <span>Pesan layanan cuci sepatu langsung lewat WhatsApp dalam hitungan menit.</span>
+            </div>
+        </div>
+
         <div class="login-card">
             <div class="login-logo">
-                <div class="login-icon">
-                    <i class="fas fa-shoe-prints"></i>
+                <div class="login-brand">
+                    <div class="nav-logo-mark">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <span>Cashoes</span>
                 </div>
-                <h1>Cashoes</h1>
-                <p>Jasa Cuci Sepatu Profesional</p>
+                <h1>Masuk ke Akun</h1>
+                <p>Silakan login untuk melihat layanan dan membuat pesanan.</p>
             </div>
 
             <?php if ($error): ?>
@@ -81,29 +88,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <form method="POST" class="login-form" autocomplete="off">
                 <div class="form-group">
-                    <label for="username">
-                        <i class="fas fa-user"></i> Username
-                    </label>
-                    <input 
-                        type="text" 
-                        id="username" 
-                        name="username" 
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
                         class="form-input"
                         placeholder="Masukkan username"
                         value="<?= htmlspecialchars($_POST['username'] ?? '') ?>"
-                        required 
+                        required
                         autofocus
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="password">
-                        <i class="fas fa-lock"></i> Password
-                    </label>
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
                         class="form-input"
                         placeholder="Masukkan password"
                         required
@@ -111,12 +114,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-full">
-                    <i class="fas fa-right-to-bracket"></i> Login
+                    Masuk
                 </button>
             </form>
 
             <div class="login-footer">
-                <p><i class="fas fa-info-circle"></i> Demo: <strong>admin</strong> / <strong>admin123</strong></p>
+                Akun demo: <strong>admin</strong> / <strong>admin123</strong>
             </div>
         </div>
     </div>

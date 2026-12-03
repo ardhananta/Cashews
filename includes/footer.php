@@ -3,19 +3,19 @@
     <div class="container footer-container">
         <div class="footer-col">
             <div class="footer-logo">
-                <i class="fas fa-shoe-prints"></i>
+                <span class="nav-logo-mark"><i class="fas fa-shoe-prints"></i></span>
                 <h3>Cashoes</h3>
             </div>
-            <p>Jasa cuci sepatu profesional dengan hasil terbaik. Sepatu bersih, langkah percaya diri!</p>
+            <p>Layanan cuci dan perawatan sepatu profesional di Semarang. Bersih menyeluruh dengan bahan aman untuk semua material.</p>
         </div>
 
         <div class="footer-col">
             <h4 class="footer-title">Menu</h4>
             <ul class="footer-links">
-                <li><a href="index.php"><i class="fas fa-chevron-right"></i> Beranda</a></li>
-                <li><a href="index.php#layanan"><i class="fas fa-chevron-right"></i> Layanan</a></li>
-                <li><a href="order.php"><i class="fas fa-chevron-right"></i> Order</a></li>
-                <li><a href="index.php#tentang"><i class="fas fa-chevron-right"></i> Tentang Kami</a></li>
+                <li><a href="index.php">Beranda</a></li>
+                <li><a href="index.php#layanan">Layanan</a></li>
+                <li><a href="order.php">Order</a></li>
+                <li><a href="index.php#cara-order">Cara Order</a></li>
             </ul>
         </div>
 
@@ -24,13 +24,13 @@
             <ul class="footer-links footer-contact">
                 <li><i class="fas fa-location-dot"></i> Jl. Contoh No. 1, Semarang</li>
                 <li><i class="fab fa-whatsapp"></i> 0812-xxxx-xxxx</li>
-                <li><i class="fas fa-envelope"></i> cashoes@email.com</li>
-                <li><i class="fas fa-clock"></i> 08.00 - 21.00 WIB</li>
+                <li><i class="fas fa-envelope"></i> halo@cashoes.id</li>
+                <li><i class="fas fa-clock"></i> Senin–Minggu, 08.00–21.00 WIB</li>
             </ul>
         </div>
 
         <div class="footer-col">
-            <h4 class="footer-title">Ikuti Kami</h4>
+            <h4 class="footer-title">Sosial Media</h4>
             <div class="footer-social">
                 <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>

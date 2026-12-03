@@ -2,11 +2,11 @@
 <nav class="navbar" id="navbar">
     <div class="container nav-container">
         <a href="index.php" class="nav-logo">
-            <i class="fas fa-shoe-prints"></i>
+            <span class="nav-logo-mark"><i class="fas fa-shoe-prints"></i></span>
             <span>Cashoes</span>
         </a>
 
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -15,36 +15,33 @@
         <ul class="nav-links" id="navLinks">
             <li>
                 <a href="index.php" class="nav-link <?= ($current_page ?? '') === 'home' ? 'active' : '' ?>">
-                    <i class="fas fa-house"></i> Beranda
+                    Beranda
                 </a>
             </li>
             <li>
                 <a href="index.php#layanan" class="nav-link">
-                    <i class="fas fa-spray-can-sparkles"></i> Layanan
+                    Layanan
                 </a>
             </li>
             <li>
                 <a href="order.php" class="nav-link <?= ($current_page ?? '') === 'order' ? 'active' : '' ?>">
-                    <i class="fas fa-cart-shopping"></i> Order
+                    Order
                 </a>
             </li>
             <li>
-                <a href="index.php#tentang" class="nav-link">
-                    <i class="fas fa-circle-info"></i> Tentang Kami
+                <a href="index.php#cara-order" class="nav-link">
+                    Cara Order
                 </a>
             </li>
             <li>
                 <a href="index.php#kontak" class="nav-link">
-                    <i class="fas fa-envelope"></i> Kontak
+                    Kontak
                 </a>
             </li>
             <li class="nav-user">
-                <div class="nav-user-info">
-                    <i class="fas fa-circle-user"></i>
-                    <span><?= htmlspecialchars($loggedInName ?? 'User') ?></span>
-                </div>
-                <a href="logout.php" class="btn btn-logout" title="Logout">
-                    <i class="fas fa-right-from-bracket"></i> Logout
+                <span class="nav-user-name"><?= htmlspecialchars($loggedInName ?? 'User') ?></span>
+                <a href="logout.php" class="btn-logout" title="Logout">
+                    <i class="fas fa-right-from-bracket"></i> Keluar
                 </a>
             </li>
         </ul>
@@ -52,27 +49,25 @@
 </nav>
 
 <script>
-// Hamburger Menu Toggle
-document.getElementById('navToggle').addEventListener('click', function() {
-    this.classList.toggle('active');
-    document.getElementById('navLinks').classList.toggle('active');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', function() {
+    const isOpen = navLinks.classList.toggle('active');
+    this.classList.toggle('active', isOpen);
+    this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 });
 
-// Close menu when clicking a link (mobile)
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-        document.getElementById('navToggle').classList.remove('active');
-        document.getElementById('navLinks').classList.remove('active');
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
     });
 });
 
-// Navbar scroll effect
 window.addEventListener('scroll', function() {
     const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
 });
 </script>

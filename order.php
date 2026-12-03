@@ -13,7 +13,7 @@ require_once __DIR__ . '/includes/auth.php';
     <title>Order - Cashoes</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -24,8 +24,10 @@ require_once __DIR__ . '/includes/auth.php';
 <!-- ===== ORDER PAGE ===== -->
 <section class="section order-section">
     <div class="container">
-        <h2 class="section-title">Pilih <span class="highlight">Layanan</span></h2>
-        <p class="section-subtitle">Tambahkan layanan ke keranjang, lalu pesan langsung via WhatsApp</p>
+        <div class="section-header">
+            <h1 class="section-title">Pilih Layanan Cuci Sepatu</h1>
+            <p class="section-subtitle">Tambahkan layanan ke keranjang, isi data diri, lalu kirim pesanan langsung ke WhatsApp admin.</p>
+        </div>
 
         <div class="order-layout">
             <!-- Service Grid -->
@@ -33,12 +35,14 @@ require_once __DIR__ . '/includes/auth.php';
                 <div class="service-order-grid" id="serviceGrid">
 
                     <div class="service-order-card" data-id="1">
-                        <div class="service-order-icon"><i class="fas fa-broom"></i></div>
+                        <div class="service-order-thumb">
+                            <img src="assets/img/service-fast-clean.jpg" alt="Fast Clean">
+                        </div>
                         <div class="service-order-info">
                             <h3>Fast Clean</h3>
-                            <p>Pembersihan cepat bagian luar sepatu. Cocok untuk sepatu yang tidak terlalu kotor.</p>
+                            <p>Pembersihan cepat bagian upper dan midsole luar. Cocok untuk sepatu yang tidak terlalu kotor.</p>
                             <div class="service-order-meta">
-                                <span class="duration"><i class="fas fa-clock"></i> 1 hari</span>
+                                <span class="duration"><i class="far fa-clock"></i> 1 hari</span>
                                 <span class="price">Rp25.000</span>
                             </div>
                         </div>
@@ -48,13 +52,15 @@ require_once __DIR__ . '/includes/auth.php';
                     </div>
 
                     <div class="service-order-card" data-id="2">
-                        <div class="soc-badge">Populer</div>
-                        <div class="service-order-icon"><i class="fas fa-droplet"></i></div>
+                        <div class="service-order-thumb">
+                            <img src="assets/img/nike-detail.jpg" alt="Deep Clean">
+                            <span class="soc-badge">Populer</span>
+                        </div>
                         <div class="service-order-info">
                             <h3>Deep Clean</h3>
-                            <p>Pembersihan menyeluruh luar dan dalam, termasuk insole dan tali sepatu.</p>
+                            <p>Pembersihan menyeluruh luar dan dalam, termasuk insole, lidah, dan tali sepatu.</p>
                             <div class="service-order-meta">
-                                <span class="duration"><i class="fas fa-clock"></i> 2-3 hari</span>
+                                <span class="duration"><i class="far fa-clock"></i> 2–3 hari</span>
                                 <span class="price">Rp40.000</span>
                             </div>
                         </div>
@@ -64,12 +70,14 @@ require_once __DIR__ . '/includes/auth.php';
                     </div>
 
                     <div class="service-order-card" data-id="3">
-                        <div class="service-order-icon"><i class="fas fa-sun"></i></div>
+                        <div class="service-order-thumb">
+                            <img src="assets/img/service-unyellowing.jpg" alt="Unyellowing">
+                        </div>
                         <div class="service-order-info">
                             <h3>Unyellowing</h3>
                             <p>Menghilangkan noda kuning pada sol dan bagian putih agar kembali cerah.</p>
                             <div class="service-order-meta">
-                                <span class="duration"><i class="fas fa-clock"></i> 3-5 hari</span>
+                                <span class="duration"><i class="far fa-clock"></i> 3–5 hari</span>
                                 <span class="price">Rp60.000</span>
                             </div>
                         </div>
@@ -79,12 +87,14 @@ require_once __DIR__ . '/includes/auth.php';
                     </div>
 
                     <div class="service-order-card" data-id="4">
-                        <div class="service-order-icon"><i class="fas fa-paintbrush"></i></div>
+                        <div class="service-order-thumb">
+                            <img src="assets/img/hero-sneakers.jpg" alt="Repaint">
+                        </div>
                         <div class="service-order-info">
                             <h3>Repaint</h3>
-                            <p>Pengecatan ulang sepatu dengan warna pilihan. Sepatu tampak baru kembali!</p>
+                            <p>Pengecatan ulang sepatu yang pudar dengan warna pilihan agar tampak baru kembali.</p>
                             <div class="service-order-meta">
-                                <span class="duration"><i class="fas fa-clock"></i> 5-7 hari</span>
+                                <span class="duration"><i class="far fa-clock"></i> 5–7 hari</span>
                                 <span class="price">Rp100.000</span>
                             </div>
                         </div>
@@ -94,12 +104,14 @@ require_once __DIR__ . '/includes/auth.php';
                     </div>
 
                     <div class="service-order-card" data-id="5">
-                        <div class="service-order-icon"><i class="fas fa-wrench"></i></div>
+                        <div class="service-order-thumb">
+                            <img src="assets/img/service-repair.jpg" alt="Repair / Reglue">
+                        </div>
                         <div class="service-order-info">
                             <h3>Repair / Reglue</h3>
-                            <p>Perbaikan sol lepas, jahitan rusak, atau bagian sepatu yang perlu diperbaiki.</p>
+                            <p>Perbaikan sol lepas, lem ulang, atau jahitan rusak agar sepatu nyaman dipakai lagi.</p>
                             <div class="service-order-meta">
-                                <span class="duration"><i class="fas fa-clock"></i> 3-5 hari</span>
+                                <span class="duration"><i class="far fa-clock"></i> 3–5 hari</span>
                                 <span class="price">Rp50.000</span>
                             </div>
                         </div>
@@ -112,7 +124,7 @@ require_once __DIR__ . '/includes/auth.php';
             </div>
 
             <!-- Cart & Form Sidebar -->
-            <div class="order-sidebar">
+            <div class="order-sidebar" id="orderSidebar">
                 <div class="cart-card">
                     <div class="cart-header">
                         <h3><i class="fas fa-cart-shopping"></i> Keranjang</h3>
@@ -123,7 +135,7 @@ require_once __DIR__ . '/includes/auth.php';
                         <div class="cart-empty" id="cartEmpty">
                             <i class="fas fa-basket-shopping"></i>
                             <p>Keranjang masih kosong</p>
-                            <small>Pilih layanan dari daftar di samping</small>
+                            <small>Pilih layanan dari daftar untuk mulai memesan</small>
                         </div>
                         <div class="cart-items" id="cartItems"></div>
                     </div>
@@ -139,7 +151,7 @@ require_once __DIR__ . '/includes/auth.php';
                 <!-- Customer Form -->
                 <div class="customer-card" id="customerCard">
                     <div class="cart-header">
-                        <h3><i class="fas fa-user-pen"></i> Data Pelanggan</h3>
+                        <h3><i class="fas fa-user"></i> Data Pelanggan</h3>
                     </div>
 
                     <div class="customer-form">
@@ -164,7 +176,7 @@ require_once __DIR__ . '/includes/auth.php';
                         </div>
                         <div class="form-group">
                             <label for="custNotes">Catatan</label>
-                            <textarea id="custNotes" class="form-input" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
+                            <textarea id="custNotes" class="form-input" rows="2" placeholder="Contoh: sepatu putih, bahan suede (opsional)"></textarea>
                         </div>
                     </div>
 
@@ -176,6 +188,15 @@ require_once __DIR__ . '/includes/auth.php';
         </div>
     </div>
 </section>
+
+<!-- Mobile Sticky Cart Summary Bar -->
+<div class="mobile-cart-bar" id="mobileCartBar">
+    <div class="mobile-cart-summary">
+        <span id="mobileCartCount">0 layanan dipilih</span>
+        <strong id="mobileCartTotal">Rp0</strong>
+    </div>
+    <a href="#orderSidebar" class="btn btn-primary">Lihat Keranjang</a>
+</div>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 
