@@ -3,9 +3,9 @@
  * Login Page - Cashoes
  */
 
-session_start();
+require_once __DIR__ . '/includes/session.php';
 
-if (isset($_SESSION['user'])) {
+if (getAuthUser() !== null) {
     header('Location: index.php');
     exit;
 }
@@ -26,9 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user['username'] === $username) {
                 $found = true;
                 if (password_verify($password, $user['password'])) {
-                    session_regenerate_id(true);
-                    $_SESSION['user'] = $user['username'];
-                    $_SESSION['name'] = $user['name'];
+                    setAuthCookie($user['username'], $user['name']);
                     header('Location: index.php');
                     exit;
                 } else {
