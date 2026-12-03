@@ -23,7 +23,7 @@
             <h4 class="footer-title">Kontak</h4>
             <ul class="footer-links footer-contact">
                 <li><i class="fas fa-location-dot"></i> Jl. Contoh No. 1, Semarang</li>
-                <li><i class="fab fa-whatsapp"></i> 0812-xxxx-xxxx</li>
+                <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6281390053438" target="_blank" rel="noopener">0813-9005-3438</a></li>
                 <li><i class="fas fa-envelope"></i> halo@cashoes.id</li>
                 <li><i class="fas fa-clock"></i> Senin–Minggu, 08.00–21.00 WIB</li>
             </ul>
@@ -35,7 +35,7 @@
                 <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/6281390053438" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
         </div>
     </div>

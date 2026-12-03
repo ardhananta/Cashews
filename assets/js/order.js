@@ -4,7 +4,7 @@
  */
 
 // ===== CONFIG =====
-const WA_NUMBER = '628xxxxxxxxxx'; // Ganti dengan nomor WhatsApp admin
+const WA_NUMBER = '6281390053438'; // Nomor WhatsApp admin Cashoes
 
 // ===== DATA LAYANAN =====
 const services = [
